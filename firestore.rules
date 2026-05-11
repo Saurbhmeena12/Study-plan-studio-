@@ -72,6 +72,14 @@ service cloud.firestore {
              data.createdAt == request.time;
     }
 
+    function isValidResource(data) {
+      return data.keys().hasAll(['title', 'ownerId', 'createdAt']) &&
+             data.title is string && data.title.size() <= 200 &&
+             data.ownerId == request.auth.uid &&
+             data.createdAt == request.time &&
+             (!data.keys().contains('url') || (data.url is string && data.url.size() <= 2048));
+    }
+
     // --- Collections ---
 
     match /users/{userId} {
@@ -103,6 +111,14 @@ service cloud.firestore {
       allow create: if isSignedIn() && isValidTask(incoming());
       allow update: if isSignedIn() && isOwner(existing()) && isValidTask(incoming()) &&
                     incoming().diff(existing()).affectedKeys().hasOnly(['title', 'completed', 'updatedAt']);
+      allow delete: if isSignedIn() && isOwner(existing());
+    }
+
+    match /resources/{resourceId} {
+      allow get, list: if isSignedIn() && isOwner(resource.data);
+      allow create: if isSignedIn() && isValidResource(incoming());
+      allow update: if isSignedIn() && isOwner(existing()) && isValidResource(incoming()) &&
+                    incoming().diff(existing()).affectedKeys().hasOnly(['title', 'url', 'tags', 'updatedAt']);
       allow delete: if isSignedIn() && isOwner(existing());
     }
 

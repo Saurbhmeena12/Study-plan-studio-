@@ -8,7 +8,10 @@ import {
   Settings,
   LogOut,
   ChevronRight,
-  Plus
+  Plus,
+  Clock,
+  Archive,
+  BarChart3
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { auth } from '@/src/lib/firebase';
@@ -48,11 +51,13 @@ export function Sidebar({ activeTab, setActiveTab, user }: SidebarProps) {
 
   const navItems = [
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
-    { id: 'notes', label: 'Notes & Resources', icon: BookOpen },
-    { id: 'assignments', label: 'Assignments', icon: ClipboardList },
-    { id: 'tasks', label: 'Tasks', icon: Layers },
+    { id: 'notes', label: 'Notes', icon: BookOpen },
+    { id: 'tasks', label: 'Assignments', icon: ClipboardList },
     { id: 'calendar', label: 'Calendar', icon: CalendarIcon },
     { id: 'flashcards', label: 'Flashcards', icon: Layers },
+    { id: 'focus', label: 'Focus phase', icon: Clock },
+    { id: 'resources', label: 'Vault', icon: Archive },
+    { id: 'insights', label: 'Insights', icon: BarChart3 },
   ];
 
   return (

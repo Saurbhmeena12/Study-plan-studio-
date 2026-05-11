@@ -14,6 +14,9 @@ import { Notes } from './components/Notes';
 import { Tasks } from './components/Tasks';
 import { Calendar } from './components/Calendar';
 import { Flashcards } from './components/Flashcards';
+import { Focus } from './components/Focus';
+import { Resources } from './components/Resources';
+import { Insights } from './components/Insights';
 import { Loader2 } from 'lucide-react';
 
 export default function App() {
@@ -64,6 +67,9 @@ export default function App() {
       case 'assignments': return <Tasks user={user} />;
       case 'calendar': return <Calendar user={user} />;
       case 'flashcards': return <Flashcards user={user} />;
+      case 'focus': return <Focus user={user} />;
+      case 'resources': return <Resources user={user} />;
+      case 'insights': return <Insights user={user} />;
       default: return <Dashboard user={user} />;
     }
   };

@@ -80,6 +80,20 @@
         "createdAt": { "type": "string", "format": "date-time" }
       },
       "required": ["front", "back", "setId", "ownerId"]
+    },
+    "Resource": {
+      "title": "Vault Resource",
+      "description": "A link or file reference stored in the vault.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "url": { "type": "string" },
+        "type": { "type": "string", "enum": ["link", "pdf", "doc", "image"] },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "ownerId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "ownerId"]
     }
   },
   "firestore": {
@@ -98,6 +112,10 @@
     "/tasks/{taskId}": {
       "schema": "Task",
       "description": "Individual work items"
+    },
+    "/resources/{resourceId}": {
+      "schema": "Resource",
+      "description": "Vault resources"
     },
     "/flashcardSets/{setId}": {
       "schema": "FlashcardSet",
